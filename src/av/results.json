@@ -1,0 +1,38 @@
+{
+ "lab": "day25-av",
+ "mssv": "2A202603646",
+ "code": "CS10",
+ "seeds": {
+  "tuning": [
+   2015530398190133805,
+   15557269506663921550,
+   1119019814183978039,
+   18446681760532397458
+  ],
+  "eval": [
+   2566610043431959583,
+   8036856315777768856,
+   14646228604711688400,
+   15776289474897687254
+  ],
+  "parking": [
+   8149014337321270717,
+   9134336418823874162,
+   4648306517595997576
+  ]
+ },
+ "predictions": {
+  "C": {
+   "text": "Mình đoán cả 3 bãi đỗ có đường hợp lệ với độ cong lớn nhất ~0,33 1/m (cung fillet 3 m, dưới ngưỡng 0,40), nhưng chỉ khoảng 2/3 bãi thành công trọn vẹn. Cơ chế: bán kính quay nhỏ nhất của xe ở delta_max 0,55 rad là L/tan(0,55) = 2,8/0,613 = 4,57 m, tức độ cong tối đa 0,22 1/m, nhỏ hơn 0,33 của cung 3 m, nên follower 1,5 m/s không quay kịp cung, bị văng ra ngoài 0,3-1 m (max_cte lớn); bãi nào cung bo sát xe đỗ thì có thể chạm, bãi rộng thì vẫn tới đích. Margin làm phồng lớn an toàn hơn nhưng có thể buộc lùi về margin mỏng hơn mới tìm được đường.",
+   "time": "2026-12-11T11:07:11+07:00"
+  },
+  "A": {
+   "text": "Mình đoán Stanley hỏng trước: ở 30 m/s khi trễ 0,2 s (và 0,3 s), ở 23 m/s khi trễ 0,2-0,3 s, ở 15 m/s chỉ có thể hỏng ở 0,3 s; pure pursuit hoàn thành cả 12 ô, CTE rms chỉ tăng dần theo trễ. Cơ chế: Stanley đo sai số ở trục trước, không có nhìn trước; số hạng sai số hướng cho e_psi' = -(v/L) e_psi(t - tau), hệ trễ này mất ổn định khi (v/L) tau > pi/2, tức v tau > 1,57 L = 4,4 m. v tau = 30 x 0,2 = 6 m, 23 x 0,2 = 4,6 m, 15 x 0,3 = 4,5 m đều vượt 4,4 m nên dao động lớn dần (bị kẹp ở góc lái tối đa, xe ra khỏi làn). Pure pursuit nhìn trước l_d = max(4, 0,5 v) = 7,5 / 11,5 / 15 m, nên v tau / l_d = 2 tau <= 0,6 ở mọi tốc độ; tuyến tính hoá cho psi' = -(2v/l_d) psi = -4 psi, 4 x 0,3 = 1,2 < pi/2 nên vẫn ổn định. So độ êm bằng jerk_max_settled vì jerk_max cả lượt bị bước nhảy lúc hàng đợi trễ đầy.",
+   "time": "2026-12-11T11:07:11+07:00"
+  },
+  "B": {
+   "text": "Mình đoán tham số chọn ở trễ 0,1 s (k_lat x k_soft, ít hỏng rồi CTE rms trung vị nhỏ) sẽ hoàn thành 4/4 seed eval ở trễ 0 và 0,1 s với CTE rms dưới 0,3 m, nhưng ở trễ 0,2 s CTE rms tăng vài lần và ở 0,3 s có seed không hoàn thành hoặc va chạm khi đổi làn. Cơ chế: controller bám d bằng luật kiểu Stanley ở trục trước, không nhìn trước, nên giới hạn ổn định giống TN A: v tau phải nhỏ hơn khoảng 1,57 L = 4,4 m; ở 23 m/s, tau 0,2 s cho v tau = 4,6 m và tau 0,3 s cho 6,9 m, vượt ngưỡng nên dao động ngang lớn dần, nhất là lúc đổi làn bằng đa thức bậc 5. Tham số tốt ở 0,1 s (k_lat cao để bám chặt) không còn tốt ở 0,2 s, vì gain cao làm vòng có trễ kém ổn định hơn.",
+   "time": "2026-12-11T11:07:11+07:00"
+  }
+ }
+}
