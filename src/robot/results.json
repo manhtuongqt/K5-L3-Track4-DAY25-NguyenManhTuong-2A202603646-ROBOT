@@ -1,0 +1,31 @@
+{
+ "lab": "day25-robot",
+ "mssv": "2A202603646",
+ "code": "CS10",
+ "seeds": {
+  "tuning": [
+   2015530398190133805,
+   15557269506663921550,
+   1119019814183978039,
+   18446681760532397458,
+   3848429110989578662
+  ],
+  "eval": [
+   2566610043431959583,
+   8036856315777768856,
+   14646228604711688400,
+   15776289474897687254,
+   11221340283328869370
+  ]
+ },
+ "predictions": {
+  "A": {
+   "text": "Mình đoán ở v_ref 0,6 m/s số lượt va chạm tăng theo l_d với mọi planner: l_d 0,3 m va chạm ít nhất, l_d 1,0 m va chạm nhiều nhất (>= 2/5 ở phần lớn planner). Cơ chế: pure pursuit nhắm điểm cách l_d nên cắt vào phía trong khúc cua, độ lệch khoảng L^2/(2R) trên đường cong bán kính R (hoặc (L/2)tan(theta/2) ở góc gãy theta). Đường A* đi sát vùng làm phồng, chỉ còn biên 0,25 - 0,2 = 0,05 m tới vật cản; quanh góc hộp làm phồng R ~ 0,27 m nên l_d 0,6-1,0 m cắt sâu hơn 0,05 m và chạm vật cản ở phía trong khúc cua. Cặp được chọn (tới đích nhiều nhất rồi thời gian TB nhỏ nhất): A* + làm mượt với l_d 0,3 m, vì đường ngắn nhất, ít góc; A* thô rẽ 45 độ liên tục nên độ cong lớn, omega bị kẹp làm giảm v và chậm hơn. RRT* lập kế hoạch chậm hơn A* cỡ 10 lần (ms) và đường RRT* thô dài, cong hơn A*.",
+   "time": "2026-12-11T11:06:26+07:00"
+  },
+  "B": {
+   "text": "Mình đoán ranh giới tới đích / va chạm có dạng l_d* ~ k (W - 0,4) với k ~ 1,2-1,5: tới đích khi l_d < l_d*, va chạm ở góc trong khi l_d lớn hơn. Cơ chế: ở góc gãy theta (60-110 độ), dây cung pure pursuit dài l_d cắt vào trong cách đỉnh (l_d/2)tan(theta/2) dọc phân giác, tức cách tâm hành lang (l_d/2)sin(theta/2); robot bán kính 0,2 m chạm tường khi độ lệch đó > W/2 - 0,2, nên l_d* = (W - 0,4)/sin(theta_max/2), với góc gắt nhất 110 độ cho k ~ 1,22 (đường thật của robot cong ra ngoài dây cung nên k thực tế lớn hơn một chút). Dự kiến: W 0,6 m chỉ l_d 0,2 m có thể qua (biên 0,1 m mỗi bên nên có thể 0/5 do dao động); W 1,0 m qua tới l_d ~ 0,8 m; W 1,6 m qua gần hết tới 1,4 m. l_d chọn tăng theo W vì choose ưu tiên tới đích rồi nhanh, mà l_d lớn cắt góc nên đường ngắn hơn, ít phải giảm tốc. Với đường A* (--astar) đường tham chiếu đã sát góc trong (cách tường 0,25 m) nên ranh giới dịch sang l_d nhỏ hơn.",
+   "time": "2026-12-11T11:06:27+07:00"
+  }
+ }
+}
