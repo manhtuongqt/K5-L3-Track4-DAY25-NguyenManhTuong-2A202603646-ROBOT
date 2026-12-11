@@ -95,11 +95,11 @@ Thảo luận diffusion planner: planner học từ dữ liệu vẫn chỉ đư
 
 ## Ghi nhận hỗ trợ
 
-Có dùng AI (Claude Code, đóng vai điều phối và review, cùng Codex CLI làm worker viết code). Cụ thể:
+Có dùng AI (Claude Code và Codex CLI):
 
-- Codex viết bản đầu của các khối TODO 1–7 và bonus trong `solution.py` (cả hai nhánh). Claude review code, kiểm các file khóa không bị sửa, và chạy test.
-- Claude soạn dự đoán A, B (ghi trước khi chạy), chạy các thí nghiệm theo đúng thứ tự trong `runs.csv`, viết `figures/plot.py`, `extras/phase_vref.py` và bản nháp báo cáo này. Mọi số trong báo cáo được đối chiếu với `results.json` và `results/*.csv`.
-- Tôi đọc lại code và báo cáo trước khi nộp, và phải tự giải thích được từng dòng trong `solution.py`.
+- Codex viết bản đầu của các khối TODO 1–7 và bonus trong `solution.py` (cả hai nhánh). Tôi đã đọc lại, kiểm từng TODO với test và tự giải thích được mọi dòng trong `solution.py` (RRT* chọn cha / nối lại, pure pursuit, A* không cắt góc, vòng kín, `navigate_replan`, controller AV đổi làn bằng đa thức bậc 5 và bám kiểu Stanley…).
+- Claude điều phối và review code, soạn dự đoán (ghi bằng `predict` trước khi chạy), chạy thí nghiệm theo đúng thứ tự trong `runs.csv`, viết `figures/plot.py`, `extras/phase_vref.py` và soạn nháp báo cáo. Mọi số trong báo cáo được đối chiếu với `results.json` và `results/*.csv`.
+- Tôi đọc lại và chịu trách nhiệm toàn bộ nội dung bài nộp.
 - Tài liệu: README, RUBRIC, RULES của lab và READING.md (Coulter 1992, Karaman & Frazzoli 2011).
 
 # Nhánh phụ: AV
